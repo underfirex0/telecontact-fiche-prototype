@@ -109,8 +109,15 @@ dialog::backdrop{background:#1c1a1b80;backdrop-filter:blur(3px)}
 .item{border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:10px;overflow-wrap:anywhere}.item p{margin:5px 0 0}
 .tag{font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;background:var(--y)}.tag.w{background:var(--cg);color:#fff}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--k);color:#fff;border-radius:99px;padding:9px 16px;z-index:9;width:max-content;max-width:90vw}
+/* new: sign in at the top of the e-mail popup */
+.sso{margin-bottom:18px}.sso h3{font-size:16px;margin:0}.sso>p{margin:2px 0 12px;font-size:13.500px;color:var(--mut)}
+.sso .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sso .row button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-weight:600;font-size:14px;padding:0 6px;transition:border-color .15s,background .15s}.sso .row button:hover{border-color:var(--k);background:#fafaf8}
+.sso .row span{width:22px;height:22px;border-radius:50%;background:var(--k);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.or{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:13px;color:var(--mut)}.or:before,.or:after{content:"";flex:1;border-top:1px solid var(--line)}
+.who{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;background:#f6f6f3;border-radius:12px;padding:11px 14px;animation:up .25s}.who i{width:40px;height:40px;border-radius:50%;background:var(--y);display:grid;place-items:center;font-style:normal;font-weight:700}.who b,.who small{display:block;line-height:1.35;overflow-wrap:anywhere}.who small{color:var(--mut)}.who button{border:0;background:none;text-decoration:underline;text-underline-offset:3px;padding:8px 0;font-size:13.500px}
 /* new: the e-mail popup */
-dialog.pop{margin:auto;width:min(540px,calc(100% - 24px));height:auto;max-height:92dvh;border-radius:18px}
+dialog.pop{margin:auto;width:min(540px,calc(100% - 24px));height:fit-content;max-height:92dvh;border-radius:18px}
 dialog.pop[open]{animation:up .25s}
 dialog.pop .body{flex:0 1 auto}
 .pop .foot{background:#fff;border-top:1px solid var(--line)}
@@ -141,7 +148,7 @@ dialog.pop .body{flex:0 1 auto}
  .dock button{border:0;border-radius:12px;padding:7px 4px;font-weight:700;font-size:12px;display:grid;justify-items:center;background:#f3f3f0}
  .dock svg{width:20px;height:20px}.dock .d{background:var(--y)}.dock .g{background:var(--cg);color:#fff}
 }
-@media(max-width:560px){.two{grid-template-columns:1fr;gap:0}dialog.pop{margin:auto 0 0;width:100%;max-height:94dvh;border-radius:20px 20px 0 0}dialog{margin:auto 0 0;height:94dvh;border-radius:20px 20px 0 0}@keyframes in{from{transform:translateY(80px);opacity:0}}.sec ul{columns:1;padding:0 12px}.head{flex-direction:column;align-items:flex-start;gap:8px}.plain{grid-template-columns:1.5fr 1fr}.plain button{font-size:13px;gap:7px;padding:0 6px;white-space:nowrap}}
+@media(max-width:560px){.two{grid-template-columns:1fr;gap:0}.sso .row button{font-size:13px;gap:6px;padding:0 3px}.sso .row span{width:20px;height:20px;font-size:11px}dialog.pop{margin:auto 0 0;width:100%;max-height:94dvh;border-radius:20px 20px 0 0}dialog{margin:auto 0 0;height:94dvh;border-radius:20px 20px 0 0}@keyframes in{from{transform:translateY(80px);opacity:0}}.sec ul{columns:1;padding:0 12px}.head{flex-direction:column;align-items:flex-start;gap:8px}.plain{grid-template-columns:1.5fr 1fr}.plain button{font-size:13px;gap:7px;padding:0 6px;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -453,7 +460,7 @@ function mailForm(devis){
  const needF=el('label',{class:'f'},needText,need),nameF=field('Nom et prénom',name),cityF=field('Ville',city,'(facultatif)'),mailF=field('E-mail',mail),phoneF=el('label',{class:'f'},'Téléphone',phoneHint,phone);
  const ok=el('input',{type:'checkbox'}),others=el('input',{type:'checkbox'});
  const okF=el('div',{},el('label',{class:'agree'},ok,el('span',{},'J’accepte que ces informations soient transmises à Edicom pour qu’elle me contacte au sujet de mon besoin, et qu’elles soient traitées selon la ',el('a',{href:'https://www.telecontact.ma/service_whatsapp',target:'_blank',rel:'noopener'},'politique de protection des données personnelles'),'.')));
- const form=el('form',{id:'mf',novalidate:''},pick,needF,el('div',{class:'two'},nameF,cityF),el('div',{class:'two'},mailF,phoneF),okF,el('label',{class:'agree'},others,el('span',{},'Si Edicom ne peut pas me satisfaire, j’accepte que Telecontact me propose d’autres professionnels. (facultatif)')));
+ const form=el('form',{id:'mf',novalidate:''},pick,needF,el('div',{class:'two'},nameF,cityF,mailF,phoneF),okF,el('label',{class:'agree'},others,el('span',{},'Si Edicom ne peut pas me satisfaire, j’accepte que Telecontact me propose d’autres professionnels. (facultatif)')));
  const chosen=()=>form.querySelector('input[name=kind]:checked')?.value;
  const sync=()=>{const k=KINDS.find(x=>x[0]===chosen())||KINDS[0];needText.textContent=k[2];need.placeholder=k[3];phoneHint.textContent=k[0]==='CALLBACK'?'':' (facultatif)';pick.classList.remove('bad');pick.querySelector('.err')?.remove()};
  pick.onchange=sync;if(devis)pick.querySelector('input').checked=true;sync();
@@ -474,7 +481,12 @@ function mailForm(devis){
   body.replaceChildren(el('div',{class:'done'},el('span',{class:'hd'},'✅ Demande enregistrée avec succès'),rich('Bonjour '+x.name.split(' ')[0]+',\n\nVotre demande a bien été enregistrée sous la référence :\n*'+ref+'*\n\n*Entreprise sélectionnée :*\nEdicom\n\n*Votre besoin :*\n'+x.need+'\n\n*Votre e-mail de contact :*\n'+x.mail+(x.phone?'\n\n*Votre numéro :*\n'+x.phone:'')+'\n\nL’équipe Telecontact prend en charge votre demande et va faciliter votre mise en relation avec le professionnel concerné.\n\nVous serez informé de son évolution.')));
   body.scrollTop=0;foot.replaceChildren(el('button',{type:'button',onclick:()=>d.close()},'Revenir à la fiche'));
  };
- body.append(form);foot.append(el('button',{type:'submit',form:'mf'},'J’accepte et j’envoie ma demande'));
+ /* Sign in: optional. The live version opens the provider's own page; here an example account is used. */
+ const sso=el('section',{class:'sso','aria-label':'Connexion'});
+ const signed=(via)=>{name.value=via?'Sara Exemple':'';mail.value=via?'sara@exemple.ma':'';nameF.hidden=mailF.hidden=!!via;flag(nameF,'');flag(mailF,'');
+  sso.replaceChildren(...(via?[el('div',{class:'who',role:'status'},el('i',{},'S'),el('div',{},el('b',{},name.value),el('small',{},mail.value+' · '+via+' (compte d’exemple)')),el('button',{type:'button',onclick:()=>{signed('');sso.querySelector('button').focus()}},'Changer'))]
+  :[el('h3',{},'Connexion rapide'),el('p',{},'Votre nom et votre e-mail se remplissent tout seuls.'),el('div',{class:'row'},['Google','Facebook','LinkedIn'].map(p=>el('button',{type:'button','aria-label':'Continuer avec '+p,onclick:()=>{signed(p);(form.querySelector('input[name=kind]:checked')?need:pick.querySelector('input')).focus({preventScroll:true})}},el('span',{'aria-hidden':'true'},p[0]),p))),el('div',{class:'or'},'ou remplissez le formulaire')]))};
+ signed('');body.append(sso,form);foot.append(el('button',{type:'submit',form:'mf'},'J’accepte et j’envoie ma demande'));
 }
 $('#inbox').onclick=()=>{run++;open('mail','','Demandes reçues','Ce que voit l’équipe');
  $('#body').append(...(leads.length?leads.map(l=>el('div',{class:'item'},el('span',{class:'tag'+(l.via==='WhatsApp'?' w':'')},l.via),' ',el('b',{},l.type+' · '+l.name),el('p',{},l.need),el('p',{},l.contact),el('p',{},'Autres professionnels : '+(l.others?'accepté':'refusé')),el('p',{class:'lead'},l.ref+' · fiche Edicom'))):[el('p',{class:'lead'},'Aucune demande pour l’instant. Essayez un bouton de la fiche.')]))};
